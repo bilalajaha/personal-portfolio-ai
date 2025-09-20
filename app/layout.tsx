@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
 import Navbar from "@/components/navbar"
+import PageTransition from "@/components/page-transition"
 
 export const metadata: Metadata = {
   title: "Bilal Ajaha - Software Developer",
@@ -24,7 +25,9 @@ export default function RootLayout({
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         <Navbar align="right" />
         <div className="pt-16">{/* offset for fixed navbar */}
-          <Suspense fallback={null}>{children}</Suspense>
+          <PageTransition>
+            <Suspense fallback={null}>{children}</Suspense>
+          </PageTransition>
         </div>
         <Analytics />
       </body>
